@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI: Taste of Foods and Drink</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#4F46E5',
+                            yellow: '#F59E0B',
+                            pink: '#EC4899',
+                            green: '#10B981',
+                            purple: '#8B5CF6',
+                            dark: '#1E293B'
+                        }
+                    },
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .heading-font {
+            font-family: 'Fredoka', cursive;
+        }
+        .bounce-hover:hover {
+            transform: translateY(-4px);
+            transition: all 0.2s ease;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @media print {
+            header, nav, .no-print {
+                display: none !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col justify-between bg-slate-50 selection:bg-indigo-500 selection:text-white pb-20 sm:pb-24">
+
+    <!-- HEADER & IDENTITY -->
+    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center space-x-3 text-center md:text-left">
+                <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-md border border-white/30 text-2xl">
+                    👅
+                </div>
+                <div>
+                    <h1 class="heading-font text-xl md:text-2xl font-bold tracking-wide">Taste of Foods and Drink</h1>
+                    <p class="text-xs text-indigo-100 font-medium">
+                        <span class="bg-white/20 px-2 py-0.5 rounded-md">Bahasa Inggris Kelas V / Sem 1</span> 
+                        • Guru: Jamaluddin, S.Pd.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Global Audio Controls & Quick Info -->
+            <div class="flex items-center space-x-2 bg-white/10 p-1.5 rounded-xl border border-white/20 text-xs">
+                <button onclick="toggleAudioSpeech()" id="speechToggleBtn" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 shadow">
+                    <i class="fas fa-volume-up"></i>
+                    <span>Suara Pengucapan: AKTIF</span>
+                </button>
+                <button onclick="switchTab('timer-section')" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 shadow">
+                    <i class="fas fa-stopwatch"></i>
+                    <span>Timer Kelas</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN NAVIGATION TABS -->
+        <nav class="bg-indigo-900/40 backdrop-blur-md border-t border-white/10 px-4">
+            <div class="max-w-7xl mx-auto flex overflow-x-auto space-x-1 sm:space-x-2 py-2 no-scrollbar text-xs sm:text-sm font-bold">
+                <button onclick="switchTab('explore')" id="tab-explore" class="nav-tab px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap bg-white text-indigo-700 shadow">
+                    <i class="fas fa-book-open"></i> 1. Eksplorasi PID (Kosakata & Audio)
+                </button>
+                <button onclick="switchTab('game1')" id="tab-game1" class="nav-tab px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap text-white hover:bg-white/10">
+                    <i class="fas fa-smile-wink"></i> Round 1: Guess The Taste (Aktivitas Langsung)
+                </button>
+                <button onclick="switchTab('game2')" id="tab-game2" class="nav-tab px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap text-white hover:bg-white/10">
+                    <i class="fas fa-running"></i> Round 2: Run to The Taste (4 Sudut Kelas)
+                </button>
+                <button onclick="switchTab('game3')" id="tab-game3" class="nav-tab px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap text-white hover:bg-white/10">
+                    <i class="fas fa-puzzle-piece"></i> Round 3: Make a Sentence (Tantangan Kelompok)
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap text-white hover:bg-white/10">
+                    <i class="fas fa-award"></i> Kuis
+                </button>
+                <button onclick="switchTab('refleksi')" id="tab-refleksi" class="nav-tab px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap text-white hover:bg-white/10">
+                    <i class="fas fa-heart"></i> Refleksi & Asesmen Guru
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex-grow w-full">
+
+        <!-- SECTION 1: EKSPLORASI KOSAKATA PID -->
+        <section id="explore" class="tab-content block space-y-6">
+            <div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-3xl border border-indigo-100 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <span class="bg-indigo-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Tahap 1: Memahami (15 Menit)</span>
+                        <h2 class="heading-font text-2xl md:text-3xl font-bold text-slate-800 mt-2">Papan Interaktif Digital: Kosakata Rasa & Makanan</h2>
+                        <p class="text-slate-600 text-sm">Klik pada kartu untuk mendengarkan pengucapan Bahasa Inggris (pronunciation) dan melihat contoh kalimatnya.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="speakText('Welcome to Taste of Foods and Drinks class!')" class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+                            <i class="fas fa-volume-high"></i> Sapaan Suara
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tastes Cards Grid -->
+                <h3 class="heading-font text-xl font-bold text-indigo-900 mb-3 flex items-center gap-2">
+                    <i class="fas fa-utensils text-pink-500"></i> Kosakata Rasa (Tastes)
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+                    <!-- Sweet -->
+                    <div onclick="playTasteCard('Sweet', 'Manis', '😋', 'Chocolate, Candy', 'It tastes sweet.')" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-transparent hover:border-pink-400 cursor-pointer bounce-hover text-center transition group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition transform">😋</div>
+                        <h4 class="heading-font font-bold text-lg text-slate-800">Sweet</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Manis</p>
+                        <button class="mt-2 text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded-md font-bold group-hover:bg-pink-500 group-hover:text-white transition">
+                            <i class="fas fa-volume-up"></i> Putar
+                        </button>
+                    </div>
+
+                    <!-- Salty -->
+                    <div onclick="playTasteCard('Salty', 'Asin', '🧂', 'Chips, Salted Fish', 'Chips taste salty.')" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-transparent hover:border-blue-400 cursor-pointer bounce-hover text-center transition group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition transform">🧂</div>
+                        <h4 class="heading-font font-bold text-lg text-slate-800">Salty</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Asin</p>
+                        <button class="mt-2 text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-md font-bold group-hover:bg-blue-500 group-hover:text-white transition">
+                            <i class="fas fa-volume-up"></i> Putar
+                        </button>
+                    </div>
+
+                    <!-- Sour -->
+                    <div onclick="playTasteCard('Sour', 'Masam / Asam', '😖', 'Lemon, Orange', 'Lemon is sour.')" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-transparent hover:border-amber-400 cursor-pointer bounce-hover text-center transition group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition transform">😖</div>
+                        <h4 class="heading-font font-bold text-lg text-slate-800">Sour</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Asam / Masam</p>
+                        <button class="mt-2 text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-md font-bold group-hover:bg-amber-500 group-hover:text-white transition">
+                            <i class="fas fa-volume-up"></i> Putar
+                        </button>
+                    </div>
+
+                    <!-- Bitter -->
+                    <div onclick="playTasteCard('Bitter', 'Pahit', '☕', 'Coffee, Dark Chocolate', 'Coffee is bitter.')" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-transparent hover:border-emerald-400 cursor-pointer bounce-hover text-center transition group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition transform">☕</div>
+                        <h4 class="heading-font font-bold text-lg text-slate-800">Bitter</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Pahit</p>
+                        <button class="mt-2 text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-md font-bold group-hover:bg-emerald-500 group-hover:text-white transition">
+                            <i class="fas fa-volume-up"></i> Putar
+                        </button>
+                    </div>
+
+                    <!-- Spicy -->
+                    <div onclick="playTasteCard('Spicy', 'Pedas', '🌶️', 'Chili, Sambal', 'I like spicy food.')" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-transparent hover:border-red-400 cursor-pointer bounce-hover text-center transition group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition transform">🌶️</div>
+                        <h4 class="heading-font font-bold text-lg text-slate-800">Spicy</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Pedas</p>
+                        <button class="mt-2 text-xs bg-red-100 text-red-700 px-2 py-1 rounded-md font-bold group-hover:bg-red-500 group-hover:text-white transition">
+                            <i class="fas fa-volume-up"></i> Putar
+                        </button>
+                    </div>
+
+                    <!-- Delicious -->
+                    <div onclick="playTasteCard('Delicious', 'Lezat / Enak', '🤤', 'Ice Cream, Pizza', 'This milk is delicious.')" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-transparent hover:border-purple-400 cursor-pointer bounce-hover text-center transition group">
+                        <div class="text-4xl mb-2 group-hover:scale-110 transition transform">🤤</div>
+                        <h4 class="heading-font font-bold text-lg text-slate-800">Delicious</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Lezat / Enak</p>
+                        <button class="mt-2 text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-md font-bold group-hover:bg-purple-500 group-hover:text-white transition">
+                            <i class="fas fa-volume-up"></i> Putar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Food & Drinks Vocabulary Grid -->
+                <h3 class="heading-font text-xl font-bold text-indigo-900 mb-3 flex items-center gap-2">
+                    <i class="fas fa-apple-whole text-emerald-500"></i> Jenis Makanan & Minuman
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-6">
+                    <div onclick="speakText('Chocolate. It tastes sweet.')" class="bg-white p-3 rounded-xl border border-slate-200 text-center cursor-pointer hover:shadow-md transition">
+                        <div class="text-3xl mb-1">🍫</div>
+                        <p class="font-bold text-sm text-slate-800">Chocolate</p>
+                        <span class="text-xs text-slate-500">Cokelat</span>
+                    </div>
+                    <div onclick="speakText('Lemon. Lemon is sour.')" class="bg-white p-3 rounded-xl border border-slate-200 text-center cursor-pointer hover:shadow-md transition">
+                        <div class="text-3xl mb-1">🍋</div>
+                        <p class="font-bold text-sm text-slate-800">Lemon</p>
+                        <span class="text-xs text-slate-500">Jeruk Nipis</span>
+                    </div>
+                    <div onclick="speakText('Coffee. Coffee is bitter.')" class="bg-white p-3 rounded-xl border border-slate-200 text-center cursor-pointer hover:shadow-md transition">
+                        <div class="text-3xl mb-1">☕</div>
+                        <p class="font-bold text-sm text-slate-800">Coffee</p>
+                        <span class="text-xs text-slate-500">Kopi</span>
+                    </div>
+                    <div onclick="speakText('Candy. Candy tastes sweet.')" class="bg-white p-3 rounded-xl border border-slate-200 text-center cursor-pointer hover:shadow-md transition">
+                        <div class="text-3xl mb-1">🍬</div>
+                        <p class="font-bold text-sm text-slate-800">Candy</p>
+                        <span class="text-xs text-slate-500">Permen</span>
+                    </div>
+                    <div onclick="speakText('Milk. Milk is sweet and delicious.')" class="bg-white p-3 rounded-xl border border-slate-200 text-center cursor-pointer hover:shadow-md transition">
+                        <div class="text-3xl mb-1">🥛</div>
+                        <p class="font-bold text-sm text-slate-800">Milk</p>
+                        <span class="text-xs text-slate-500">Susu</span>
+                    </div>
+                    <div onclick="speakText('Orange. Orange tastes sour and sweet.')" class="bg-white p-3 rounded-xl border border-slate-200 text-center cursor-pointer hover:shadow-md transition">
+                        <div class="text-3xl mb-1">🍊</div>
+                        <p class="font-bold text-sm text-slate-800">Orange</p>
+                        <span class="text-xs text-slate-500">Jeruk</span>
+                    </div>
+                    <div onclick="speakText('Chips. Chips are salty.')" class="bg-white p-3 rounded-xl border border-slate-200 text-center cursor-pointer hover:shadow-md transition">
+                        <div class="text-3xl mb-1">🥔</div>
+                        <p class="font-bold text-sm text-slate-800">Chips</p>
+                        <span class="text-xs text-slate-500">Keripik</span>
+                    </div>
+                </div>
+
+                <!-- Display Box for Active Selection -->
+                <div id="vocabularyDetailCard" class="bg-white p-6 rounded-2xl border-2 border-indigo-200 shadow-sm flex flex-col md:flex-row items-center gap-6">
+                    <div id="vocabIcon" class="text-6xl bg-indigo-50 p-4 rounded-2xl">😋</div>
+                    <div class="flex-grow text-center md:text-left">
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1">
+                            <h3 id="vocabTitle" class="heading-font text-2xl font-bold text-indigo-900">Sweet</h3>
+                            <span id="vocabSub" class="bg-indigo-100 text-indigo-700 text-xs px-2.5 py-1 rounded-full font-bold">Manis</span>
+                        </div>
+                        <p id="vocabExample" class="text-slate-700 text-lg font-semibold italic mt-1">"It tastes sweet."</p>
+                        <p id="vocabFoods" class="text-xs text-slate-500 mt-1">Contoh makanan: Chocolate, Candy, Milk</p>
+                    </div>
+                    <button onclick="repeatCurrentVocab()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                        <i class="fas fa-volume-up text-lg"></i>
+                        <span>Dengarkan Suara</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ROUND 1 - GUESS THE TASTE (AKTIVITAS LANGSUNG) -->
+        <section id="game1" class="tab-content hidden space-y-6">
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-3xl border border-amber-100 shadow-sm">
+                
+                <!-- Instruction Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <span class="bg-amber-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Aktivitas Langsung Kelas</span>
+                        <h2 class="heading-font text-2xl md:text-3xl font-bold text-slate-800 mt-1">Round 1: Guess The Taste (Tebak Rasa & Ekspresi)</h2>
+                        <p class="text-slate-600 text-sm">Aktivitas fisik nyata di mana siswa mencicipi sampel rahasia dan kelompok menebak rasanya dari ekspresi!</p>
+                    </div>
+                </div>
+
+                <!-- Guidance & Rules Card -->
+                <div class="bg-amber-500/10 border-2 border-amber-300 p-5 rounded-2xl mb-6">
+                    <h3 class="heading-font text-lg font-bold text-amber-900 flex items-center gap-2 mb-2">
+                        <i class="fas fa-clipboard-list text-amber-600"></i> Petunjuk & Instruksi Guru di Kelas:
+                    </h3>
+                    <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1.5 font-medium">
+                        <li><strong>Maju Perwakilan:</strong> Panggil 1 perwakilan dari tiap kelompok ke depan kelas.</li>
+                        <li><strong>Cicipi Sampel:</strong> Berikan piring sampel makanan rahasia (misal: jeruk nipis/kopi/permen) tanpa menyebutkan namanya.</li>
+                        <li><strong>Ekspresi Wajah:</strong> Minta siswa memperagakan ekspresi wajah khas setelah mencicipi.</li>
+                        <li><strong>Kelompok Menebak:</strong> Anggota kelompok menyebutkan kosakata rasa dalam Bahasa Inggris (misal: <em>"It's sour!"</em> / <em>"It's bitter!"</em>).</li>
+                        <li><strong>Poin:</strong> Tekan tombol penambah poin kelompok di layar PID setelah jawaban benar!</li>
+                    </ol>
+                </div>
+
+                <!-- Interactive PID Display Screen for Class Prompting -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-amber-200 max-w-3xl mx-auto space-y-6 text-center">
+                    
+                    <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 text-xs px-4 py-1.5 rounded-full font-bold">
+                        <i class="fas fa-tv"></i> DISPLAY PID KELAS • TANTANGAN SAMPLING #<span id="r1-prompt-num">1</span>
+                    </div>
+
+                    <!-- Prompt Display Box -->
+                    <div id="r1-prompt-card" class="bg-amber-50/60 p-8 rounded-2xl border border-amber-200 transition">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-2">Sampel Makanan Untuk Perwakilan Kelas:</span>
+                        <div id="r1-display-emoji" class="text-7xl my-3 animate-pulse">🤐</div>
+                        <h3 id="r1-display-title" class="heading-font text-3xl font-bold text-amber-900">Sampel Rahasia #1</h3>
+                        <p id="r1-display-hint" class="text-slate-600 font-semibold text-sm mt-2">
+                            "Berikan sampel rahasia kepada perwakilan siswa. Jangan sebutkan rasanya!"
+                        </p>
+                    </div>
+
+                    <!-- Secret Reveal Button for Teacher -->
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="revealR1Answer()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 text-sm">
+                            <i class="fas fa-eye"></i> Tampilkan Kunci Jawaban & Audio di PID
+                        </button>
+                        <button onclick="nextR1Prompt()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 text-sm">
+                            <i class="fas fa-forward"></i> Tantangan Sampel Berikutnya
+                        </button>
+                    </div>
+
+                    <!-- Kunci Jawaban Display Area (Hidden initially) -->
+                    <div id="r1-answer-box" class="hidden bg-emerald-50 border-2 border-emerald-300 p-4 rounded-2xl text-center space-y-2">
+                        <p class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Kunci Jawaban Rasa & Pelafalan Benar:</p>
+                        <p id="r1-answer-text" class="heading-font text-2xl font-bold text-emerald-900">Sour (Masam)</p>
+                        <p id="r1-sentence-text" class="text-sm font-bold text-slate-700 italic">"It tastes sour!"</p>
+                        <button onclick="speakR1Answer()" class="bg-emerald-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-700 transition">
+                            <i class="fas fa-volume-up"></i> Bunyikan Pelafalan Audio
+                        </button>
+                    </div>
+
+                    <!-- Quick Group Point Buttons -->
+                    <div class="pt-4 border-t border-slate-200">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Beri Poin Kelompok Yang Berhasil Menebak:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button onclick="addScore(1, 10)" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold p-2.5 rounded-xl text-xs transition">
+                                +10 Poin Kelompok 1
+                            </button>
+                            <button onclick="addScore(2, 10)" class="bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-bold p-2.5 rounded-xl text-xs transition">
+                                +10 Poin Kelompok 2
+                            </button>
+                            <button onclick="addScore(3, 10)" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-bold p-2.5 rounded-xl text-xs transition">
+                                +10 Poin Kelompok 3
+                            </button>
+                            <button onclick="addScore(4, 10)" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold p-2.5 rounded-xl text-xs transition">
+                                +10 Poin Kelompok 4
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ROUND 2 - RUN TO THE TASTE (4 SUDUT KELAS) -->
+        <section id="game2" class="tab-content hidden space-y-6">
+            <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-6 rounded-3xl border border-emerald-100 shadow-sm">
+                
+                <!-- Instruction Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <span class="bg-emerald-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Aktivitas Fisik Kelompok</span>
+                        <h2 class="heading-font text-2xl md:text-3xl font-bold text-slate-800 mt-1">Round 2: Run to The Taste (4 Sudut Kelas)</h2>
+                        <p class="text-slate-600 text-sm">Siswa berlari ke 4 sudut kelas yang telah dipasangi kartu rasa sesuai makanan yang muncul di PID!</p>
+                    </div>
+                </div>
+
+                <!-- Rules Box -->
+                <div class="bg-emerald-500/10 border-2 border-emerald-300 p-5 rounded-2xl mb-6">
+                    <h3 class="heading-font text-lg font-bold text-emerald-900 flex items-center gap-2 mb-2">
+                        <i class="fas fa-running text-emerald-600"></i> Petunjuk Aktivitas 4 Sudut:
+                    </h3>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5 font-medium">
+                        <li><strong>Persiapan Ruang:</strong> Tempel 4 Kartu Rasa Besar di 4 sudut kelas: <strong>SWEET</strong>, <strong>SOUR</strong>, <strong>SALTY</strong>, <strong>BITTER</strong>.</li>
+                        <li><strong>Tunjukkan di PID:</strong> Klik tombol "Acak Makanan" di PID untuk menampilkan gambar makanan/minuman.</li>
+                        <li><strong>Siswa Berlari:</strong> Berikan hitungan mundur. Anggota kelompok berlari menuju sudut rasa yang sesuai!</li>
+                        <li><strong>Konsekuensi Inklusif:</strong> Murid yang salah sudut diajak mencicipi sampel makanan tersebut dan mengucapkan katanya 3x bersama kelompoknya.</li>
+                    </ul>
+                </div>
+
+                <!-- Classroom Presentation Controller Display -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-emerald-200 max-w-3xl mx-auto text-center space-y-6">
+                    
+                    <!-- Top Corners Indicator Visualiser -->
+                    <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+                        <div class="bg-pink-100 text-pink-800 p-2.5 rounded-xl border border-pink-300">
+                            📍 SUDUT 1: SWEET (Manis)
+                        </div>
+                        <div class="bg-amber-100 text-amber-800 p-2.5 rounded-xl border border-amber-300">
+                            📍 SUDUT 2: SOUR (Asam)
+                        </div>
+                    </div>
+
+                    <!-- Big PID Central Target Food Display -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-8 rounded-3xl border-2 border-dashed border-emerald-300 my-4 space-y-3">
+                        <span class="text-xs font-extrabold text-emerald-700 uppercase tracking-widest bg-white px-3 py-1 rounded-full border border-emerald-200">
+                            MAKANAN/MINUMAN DI PID
+                        </span>
+                        
+                        <div id="r2-food-emoji" class="text-8xl my-2 animate-bounce">🍋</div>
+                        <h3 id="r2-food-title" class="heading-font text-4xl font-bold text-slate-800">LEMON</h3>
+                        <p class="text-sm font-bold text-slate-500">Siap-siap... Lari ke sudut rasa yang tepat!</p>
+
+                        <!-- Countdown Timer Effect Overlay -->
+                        <div id="r2-countdown" class="hidden text-5xl font-extrabold text-emerald-600 heading-font animate-ping py-2">
+                            3
+                        </div>
+                    </div>
+
+                    <!-- Bottom Corners Indicator Visualiser -->
+                    <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+                        <div class="bg-emerald-100 text-emerald-800 p-2.5 rounded-xl border border-emerald-300">
+                            📍 SUDUT 3: BITTER (Pahit)
+                        </div>
+                        <div class="bg-blue-100 text-blue-800 p-2.5 rounded-xl border border-blue-300">
+                            📍 SUDUT 4: SALTY (Asin)
+                        </div>
+                    </div>
+
+                    <!-- Controls for Teacher -->
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="triggerR2Run()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                            <i class="fas fa-play"></i> Mulai Hitungan Lari!
+                        </button>
+                        <button onclick="revealR2Corner()" class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2">
+                            <i class="fas fa-check-circle"></i> Tunjukkan Sudut Benar
+                        </button>
+                        <button onclick="nextR2Food()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-5 py-3 rounded-xl shadow transition flex items-center gap-2">
+                            <i class="fas fa-random"></i> Ganti Makanan Selanjutnya
+                        </button>
+                    </div>
+
+                    <!-- Answer Notification Banner -->
+                    <div id="r2-reveal-banner" class="hidden bg-emerald-500 text-white p-4 rounded-2xl font-bold heading-font text-xl shadow-lg">
+                        <i class="fas fa-star text-yellow-300 mr-2"></i> JAWABAN BENAR: <span id="r2-correct-corner">SUDUT SOUR (ASAM)</span>!
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ROUND 3 - MAKE A SENTENCE (TANTANGAN KELOMPOK) -->
+        <section id="game3" class="tab-content hidden space-y-6">
+            <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-3xl border border-purple-100 shadow-sm">
+                
+                <!-- Instruction Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <span class="bg-purple-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Aktivitas Lomba Kalimat</span>
+                        <h2 class="heading-font text-2xl md:text-3xl font-bold text-slate-800 mt-1">Round 3: Make a Sentence (Susun & Ucap Kalimat)</h2>
+                        <p class="text-slate-600 text-sm">Kelompok berlomba mengacungkan tangan untuk membuat kalimat lisan/tulisan berdasarkan gambar makanan di PID!</p>
+                    </div>
+                </div>
+
+                <!-- Activity Guidelines -->
+                <div class="bg-purple-500/10 border-2 border-purple-300 p-5 rounded-2xl mb-6">
+                    <h3 class="heading-font text-lg font-bold text-purple-900 flex items-center gap-2 mb-2">
+                        <i class="fas fa-bullhorn text-purple-600"></i> Petunjuk Lomba Susun Kalimat:
+                    </h3>
+                    <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1.5 font-medium">
+                        <li><strong>Tampilkan Gambar:</strong> Guru menampilkan gambar makanan pada PID.</li>
+                        <li><strong>Berlomba Angkat Tangan:</strong> Kelompok berlomba mengangkat tangan dengan cepat.</li>
+                        <li><strong>Ucapkan Kalimat:</strong> Anggota kelompok yang dipanggil wajib mengucapkan/menuliskan kalimat sederhana (contoh: <em>"Lemon is sour"</em> atau <em>"Chocolate is sweet"</em>).</li>
+                        <li><strong>Verifikasi PID:</strong> Buka contoh struktur kalimat benar di PID dan beri poin untuk kelompok!</li>
+                    </ol>
+                </div>
+
+                <!-- Presentation Display Prompt Screen -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-purple-200 shadow-md max-w-3xl mx-auto text-center space-y-6">
+                    
+                    <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-800 text-xs px-4 py-1.5 rounded-full font-bold">
+                        <i class="fas fa-image"></i> PROMPT GAMBAR PID • TANTANGAN #<span id="r3-prompt-num">1</span>
+                    </div>
+
+                    <!-- Target Image Prompt Box -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border border-purple-200">
+                        <div id="r3-display-emoji" class="text-8xl mb-2">☕</div>
+                        <h3 id="r3-display-food" class="heading-font text-3xl font-bold text-slate-800">BLACK COFFEE</h3>
+                        <p class="text-sm font-bold text-purple-700 mt-1">
+                            Tugas Kelompok: Buat kalimat Bahasa Inggris tentang rasa Kopi ini!
+                        </p>
+                    </div>
+
+                    <!-- Action Controls -->
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="revealR3Sentence()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 text-sm">
+                            <i class="fas fa-key"></i> Tampilkan Contoh Kalimat Benar di PID
+                        </button>
+                        <button onclick="nextR3Prompt()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 text-sm">
+                            <i class="fas fa-step-forward"></i> Gambar Makanan Berikutnya
+                        </button>
+                    </div>
+
+                    <!-- Target Sentence Model Reveal Box -->
+                    <div id="r3-sentence-reveal" class="hidden bg-emerald-50 border-2 border-emerald-300 p-5 rounded-2xl text-center space-y-2">
+                        <p class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Contoh Structur Kalimat Yang Tepat:</p>
+                        <div class="flex flex-wrap justify-center gap-2 my-2">
+                            <span class="bg-emerald-600 text-white heading-font text-xl px-4 py-1.5 rounded-xl shadow">Coffee</span>
+                            <span class="bg-emerald-600 text-white heading-font text-xl px-4 py-1.5 rounded-xl shadow">is</span>
+                            <span class="bg-emerald-600 text-white heading-font text-xl px-4 py-1.5 rounded-xl shadow">bitter.</span>
+                        </div>
+                        <p class="text-xs text-slate-500 font-semibold italic">Variasi lain: "It tastes bitter." / "I don't like bitter coffee."</p>
+                        <button onclick="speakR3Sentence()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-lg transition mt-1">
+                            <i class="fas fa-volume-up"></i> Putar Audio Contoh Kalimat
+                        </button>
+                    </div>
+
+                    <!-- Point Awarding Buttons -->
+                    <div class="pt-4 border-t border-slate-200">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Tambah Poin Kelompok Yang Berhasil Membuat Kalimat:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button onclick="addScore(1, 15)" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold p-2.5 rounded-xl text-xs transition">
+                                +15 Poin Kelompok 1
+                            </button>
+                            <button onclick="addScore(2, 15)" class="bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-bold p-2.5 rounded-xl text-xs transition">
+                                +15 Poin Kelompok 2
+                            </button>
+                            <button onclick="addScore(3, 15)" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-bold p-2.5 rounded-xl text-xs transition">
+                                +15 Poin Kelompok 3
+                            </button>
+                            <button onclick="addScore(4, 15)" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold p-2.5 rounded-xl text-xs transition">
+                                +15 Poin Kelompok 4
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: KUIS SUMATIF DIGITAL -->
+        <section id="quiz" class="tab-content hidden space-y-6">
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-3xl border border-blue-100 shadow-sm">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div>
+                        <span class="bg-blue-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Asesmen Sumatif Mandiri</span>
+                        <h2 class="heading-font text-2xl md:text-3xl font-bold text-slate-800 mt-1">Kuis Digital Mandiri (Wayground Style)</h2>
+                        <p class="text-slate-600 text-sm">Uji pemahaman kosakata dan struktur kalimat siswa secara langsung di layar digital.</p>
+                    </div>
+                </div>
+
+                <!-- Quiz Card Container -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-blue-200 max-w-2xl mx-auto space-y-6">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                        <div id="quiz-progress" class="bg-indigo-600 h-full w-1/5 transition-all duration-300"></div>
+                    </div>
+
+                    <div id="quiz-question-card" class="space-y-4">
+                        <div class="flex justify-between items-center text-xs font-bold text-slate-400">
+                            <span id="quiz-q-number">Soal 1 / 5</span>
+                            <span class="bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-md">Poin: <span id="quiz-live-score">0</span></span>
+                        </div>
+
+                        <h3 id="quiz-q-text" class="heading-font text-xl font-bold text-slate-800">
+                            "How does lemon taste?"
+                        </h3>
+
+                        <div id="quiz-options-container" class="space-y-3">
+                            <!-- Dynamically loaded options -->
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result Summary Screen (Hidden by default) -->
+                    <div id="quiz-result-card" class="hidden text-center space-y-4 py-6">
+                        <div class="text-6xl mb-2">🎉</div>
+                        <h3 class="heading-font text-3xl font-bold text-indigo-900">Kuis Selesai!</h3>
+                        <p class="text-slate-600 font-semibold">Hasil Asesmen Sumatif Bahasa Inggris</p>
+
+                        <div class="bg-indigo-50 p-6 rounded-2xl max-w-sm mx-auto border border-indigo-100">
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Skor Akhir Siswa</p>
+                            <span id="final-quiz-score" class="heading-font text-5xl font-bold text-indigo-600 block my-2">100</span>
+                            <p id="quiz-grade-label" class="text-sm font-bold text-emerald-600">Sangat Baik (Sangat Memahami)</p>
+                        </div>
+
+                        <button onclick="restartQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl transition shadow">
+                            <i class="fas fa-redo"></i> Ulangi Kuis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: REFLEKSI & ASESMEN GURU -->
+        <section id="refleksi" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-8">
+                
+                <!-- Refleksi Perasaan Siswa -->
+                <div>
+                    <div class="mb-4">
+                        <span class="bg-pink-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Refleksi Pembelajaran</span>
+                        <h2 class="heading-font text-2xl font-bold text-slate-800 mt-1">Bagaimana Perasaanmu Hari Ini?</h2>
+                        <p class="text-slate-600 text-sm">Pilih emoji yang menggambarkan perasaanmu setelah belajar rasa makanan & minuman hari ini!</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 sm:grid-cols-3 gap-4 max-w-md mx-auto text-center">
+                        <button onclick="selectEmojiReflection(this, 'Senang & Gembira')" class="reflection-btn bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 p-4 rounded-2xl transition">
+                            <div class="text-5xl mb-2">🤩</div>
+                            <span class="font-bold text-sm text-emerald-800 block">Sangat Senang</span>
+                        </button>
+                        <button onclick="selectEmojiReflection(this, 'Paham & Percaya Diri')" class="reflection-btn bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 p-4 rounded-2xl transition">
+                            <div class="text-5xl mb-2">😊</div>
+                            <span class="font-bold text-sm text-blue-800 block">Paham</span>
+                        </button>
+                        <button onclick="selectEmojiReflection(this, 'Perlu Berlatih Lagi')" class="reflection-btn bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 p-4 rounded-2xl transition">
+                            <div class="text-5xl mb-2">🤔</div>
+                            <span class="font-bold text-sm text-amber-800 block">Perlu Belajar</span>
+                        </button>
+                    </div>
+                    <div id="reflection-toast" class="hidden text-center mt-4 p-2 text-xs font-bold text-emerald-700 bg-emerald-50 rounded-xl">
+                        Terima kasih sudah membagikan refleksi belajarmu!
+                    </div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Asesmen Formatif Guru (Lembar Ceklis Observasi) -->
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+                        <div>
+                            <span class="bg-indigo-600 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Asesmen Formatif Guru</span>
+                            <h2 class="heading-font text-2xl font-bold text-slate-800 mt-1">Lembar Observasi Kinerja Pembelajaran</h2>
+                            <p class="text-slate-600 text-sm">Gunakan tabel ini untuk mencatat observasi sikap Profil Lulusan & Pelafalan siswa.</p>
+                        </div>
+                        <button onclick="printAssessmentSheet()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition flex items-center gap-2">
+                            <i class="fas fa-print"></i> Cetak / Simpan PDF
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-indigo-50 text-indigo-900 font-bold heading-font border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">No</th>
+                                    <th class="p-3">Nama Siswa</th>
+                                    <th class="p-3">Pengucapan (Pronunciation)</th>
+                                    <th class="p-3">Bernalar Kritis</th>
+                                    <th class="p-3">Gotong Royong</th>
+                                    <th class="p-3">Mandiri</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-bold">1</td>
+                                    <td class="p-3"><input type="text" value="Ahmad" class="bg-slate-100 p-1.5 rounded-lg border border-slate-200 font-semibold w-full text-xs"></td>
+                                    <td class="p-3">
+                                        <select class="bg-slate-100 p-1.5 rounded-lg text-xs font-medium">
+                                            <option>Sangat Baik</option>
+                                            <option selected>Baik</option>
+                                            <option>Cukup</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-3"><input type="checkbox" checked class="w-4 h-4 accent-indigo-600"></td>
+                                    <td class="p-3"><input type="checkbox" checked class="w-4 h-4 accent-indigo-600"></td>
+                                    <td class="p-3"><input type="checkbox" checked class="w-4 h-4 accent-indigo-600"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-bold">2</td>
+                                    <td class="p-3"><input type="text" value="Siti Fatimah" class="bg-slate-100 p-1.5 rounded-lg border border-slate-200 font-semibold w-full text-xs"></td>
+                                    <td class="p-3">
+                                        <select class="bg-slate-100 p-1.5 rounded-lg text-xs font-medium">
+                                            <option selected>Sangat Baik</option>
+                                            <option>Baik</option>
+                                            <option>Cukup</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-3"><input type="checkbox" checked class="w-4 h-4 accent-indigo-600"></td>
+                                    <td class="p-3"><input type="checkbox" checked class="w-4 h-4 accent-indigo-600"></td>
+                                    <td class="p-3"><input type="checkbox" checked class="w-4 h-4 accent-indigo-600"></td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-bold">3</td>
+                                    <td class="p-3"><input type="text" placeholder="Tambah Siswa..." class="bg-slate-100 p-1.5 rounded-lg border border-slate-200 font-semibold w-full text-xs"></td>
+                                    <td class="p-3">
+                                        <select class="bg-slate-100 p-1.5 rounded-lg text-xs font-medium">
+                                            <option>Sangat Baik</option>
+                                            <option>Baik</option>
+                                            <option>Cukup</option>
+                                        </select>
+                                    </td>
+                                    <td class="p-3"><input type="checkbox" class="w-4 h-4 accent-indigo-600"></td>
+                                    <td class="p-3"><input type="checkbox" class="w-4 h-4 accent-indigo-600"></td>
+                                    <td class="p-3"><input type="checkbox" class="w-4 h-4 accent-indigo-600"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 7: CLASSROOM TIMER SECTION -->
+        <section id="timer-section" class="tab-content hidden space-y-6">
+            <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white p-6 sm:p-8 rounded-3xl shadow-lg max-w-xl mx-auto text-center space-y-6">
+                <div>
+                    <span class="bg-white/20 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Digital Timer Kelas</span>
+                    <h2 class="heading-font text-3xl font-bold mt-2">Pengingat Waktu Pembelajaran</h2>
+                    <p class="text-amber-100 text-sm">Gunakan timer ini untuk menjaga alokasi waktu 2x35 menit di kelas.</p>
+                </div>
+
+                <!-- Clock Display -->
+                <div class="bg-black/30 backdrop-blur-md p-6 rounded-3xl border border-white/20 inline-block w-full">
+                    <span id="timer-display" class="heading-font text-6xl sm:text-7xl font-bold tracking-wider block">15:00</span>
+                    <span id="timer-label" class="text-xs font-bold text-amber-200 uppercase tracking-widest mt-1 block">Tahap Memahami (15m)</span>
+                </div>
+
+                <!-- Quick Preset Buttons -->
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button onclick="setTimerPreset(15, 'Tahap Memahami (15m)')" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+                        15 Menit (Memahami)
+                    </button>
+                    <button onclick="setTimerPreset(45, 'Tahap Mengaplikasi (45m)')" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+                        45 Menit (Mengaplikasi)
+                    </button>
+                    <button onclick="setTimerPreset(10, 'Tahap Merefleksi (10m)')" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3 py-2 rounded-xl transition">
+                        10 Menit (Refleksi)
+                    </button>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="flex justify-center gap-4">
+                    <button onclick="startTimer()" class="bg-white text-amber-800 font-extrabold px-6 py-3 rounded-2xl shadow hover:bg-amber-100 transition flex items-center gap-2">
+                        <i class="fas fa-play"></i> Mulai
+                    </button>
+                    <button onclick="pauseTimer()" class="bg-amber-900/50 hover:bg-amber-900/70 text-white font-extrabold px-6 py-3 rounded-2xl transition flex items-center gap-2 border border-white/20">
+                        <i class="fas fa-pause"></i> Henti
+                    </button>
+                    <button onclick="resetTimer()" class="bg-amber-900/50 hover:bg-amber-900/70 text-white font-extrabold px-4 py-3 rounded-2xl transition flex items-center gap-2 border border-white/20">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- STICKY BOTTOM GROUP SCOREBOARD FOR CLASS ACTIVITIES -->
+    <aside class="fixed bottom-0 left-0 right-0 bg-slate-900/95 text-white backdrop-blur-md border-t-2 border-indigo-500 py-2.5 px-4 z-40 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="bg-indigo-600 text-white font-extrabold px-2.5 py-1 rounded-lg text-xs heading-font">
+                    🏆 SKOR KELOMPOK
+                </span>
+                <span class="text-slate-400 font-semibold hidden md:inline">Perolehan Poin Real-Time di Kelas:</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 w-full sm:w-auto text-center font-bold">
+                <div class="bg-indigo-950/80 border border-indigo-700/60 px-3 py-1 rounded-xl flex items-center justify-between gap-2">
+                    <span class="text-indigo-300">K1:</span>
+                    <span id="score-k1" class="text-white font-extrabold text-sm heading-font">0</span>
+                </div>
+                <div class="bg-pink-950/80 border border-pink-700/60 px-3 py-1 rounded-xl flex items-center justify-between gap-2">
+                    <span class="text-pink-300">K2:</span>
+                    <span id="score-k2" class="text-white font-extrabold text-sm heading-font">0</span>
+                </div>
+                <div class="bg-amber-950/80 border border-amber-700/60 px-3 py-1 rounded-xl flex items-center justify-between gap-2">
+                    <span class="text-amber-300">K3:</span>
+                    <span id="score-k3" class="text-white font-extrabold text-sm heading-font">0</span>
+                </div>
+                <div class="bg-emerald-950/80 border border-emerald-700/60 px-3 py-1 rounded-xl flex items-center justify-between gap-2">
+                    <span class="text-emerald-300">K4:</span>
+                    <span id="score-k4" class="text-white font-extrabold text-sm heading-font">0</span>
+                </div>
+            </div>
+
+            <button onclick="resetAllScores()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg text-[10px] font-bold transition">
+                <i class="fas fa-undo"></i> Reset Skor
+            </button>
+        </div>
+    </aside>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-4 px-4 text-center text-xs border-t border-slate-800">
+        <p class="font-semibold">Media Pembelajaran Interaktif (MPI) Bahasa Inggris • Materi: Taste of Foods and Drink</p>
+        <p class="text-slate-500 mt-1">• Penyusun: Jamaluddin, S.Pd.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // AUDIO & TEXT TO SPEECH CONTROLS
+        let isAudioEnabled = true;
+        let currentVocabWord = "Sweet";
+
+        function toggleAudioSpeech() {
+            isAudioEnabled = !isAudioEnabled;
+            const btn = document.getElementById('speechToggleBtn');
+            if (isAudioEnabled) {
+                btn.className = "bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 shadow";
+                btn.innerHTML = `<i class="fas fa-volume-up"></i><span>Suara Pengucapan: AKTIF</span>`;
+                speakText("Audio enabled");
+            } else {
+                btn.className = "bg-slate-500 hover:bg-slate-600 text-white px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 shadow";
+                btn.innerHTML = `<i class="fas fa-volume-mute"></i><span>Suara Pengucapan: MATI</span>`;
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakText(text) {
+            if (!isAudioEnabled) return;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Stop ongoing audio
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85; // slightly slower for primary/junior high learners
+                utterance.pitch = 1.0;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function playSoundEffect(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                } else if (type === 'fanfare') {
+                    osc.frequency.setValueAtTime(440, ctx.currentTime);
+                    osc.frequency.setValueAtTime(554.37, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.4);
+                }
+            } catch (e) {
+                console.log("Web audio synth not supported");
+            }
+        }
+
+        // TAB NAVIGATION
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.className = "nav-tab px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap text-white hover:bg-white/10";
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeNav = document.getElementById('tab-' + tabId);
+            if (activeNav) {
+                activeNav.className = "nav-tab px-4 py-2 rounded-xl transition flex items-center gap-2 whitespace-nowrap bg-white text-indigo-700 shadow";
+            }
+        }
+
+        // GLOBAL GROUP SCOREBOARD LOGIC
+        const scores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+        function addScore(groupNum, pts) {
+            scores[groupNum] += pts;
+            document.getElementById(`score-k${groupNum}`).textContent = scores[groupNum];
+            playSoundEffect('fanfare');
+            speakText(`Group ${groupNum} plus ${pts} points!`);
+        }
+
+        function resetAllScores() {
+            scores[1] = 0; scores[2] = 0; scores[3] = 0; scores[4] = 0;
+            document.getElementById('score-k1').textContent = 0;
+            document.getElementById('score-k2').textContent = 0;
+            document.getElementById('score-k3').textContent = 0;
+            document.getElementById('score-k4').textContent = 0;
+        }
+
+        // SECTION 1: EKSPLORASI PID VOCABULARY CARD
+        function playTasteCard(word, ind, emoji, foods, example) {
+            currentVocabWord = word;
+            document.getElementById('vocabIcon').textContent = emoji;
+            document.getElementById('vocabTitle').textContent = word;
+            document.getElementById('vocabSub').textContent = ind;
+            document.getElementById('vocabExample').textContent = `"${example}"`;
+            document.getElementById('vocabFoods').textContent = `Contoh makanan/minuman: ${foods}`;
+
+            speakText(`${word}. ${example}`);
+        }
+
+        function repeatCurrentVocab() {
+            const ex = document.getElementById('vocabExample').textContent;
+            speakText(`${currentVocabWord}. ${ex}`);
+        }
+
+        // SECTION 2: ROUND 1 DISPLAY PROMPTER LOGIC
+        const r1Prompts = [
+            { emoji: '🍋', title: 'Sampel Rahasia #1 (Jeruk Nipis)', taste: 'Sour', ind: 'Masam / Asam', sentence: 'Lemon is sour.', hint: 'Berikan sampel jeruk nipis. Minta siswa membuat ekspresi memicingkan mata!' },
+            { emoji: '🍫', title: 'Sampel Rahasia #2 (Cokelat Manis)', taste: 'Sweet', ind: 'Manis', sentence: 'Chocolate is sweet.', hint: 'Berikan potongan cokelat manis. Minta siswa tersenyum gembira!' },
+            { emoji: '☕', title: 'Sampel Rahasia #3 (Tetesan Kopi Hitam)', taste: 'Bitter', ind: 'Pahit', sentence: 'Coffee is bitter.', hint: 'Berikan sampel kopi tanpa gula. Minta siswa memperagakan lidah pahit!' },
+            { emoji: '🧂', title: 'Sampel Rahasia #4 (Keripik / Garam)', taste: 'Salty', ind: 'Asin', sentence: 'Chips taste salty.', hint: 'Berikan sampel keripik gurih/asin!' },
+            { emoji: '🌶️', title: 'Sampel Rahasia #5 (Sambal / Cabai)', taste: 'Spicy', ind: 'Pedas', sentence: 'It tastes spicy.', hint: 'Berikan rasa pedas. Minta siswa memperagakan kaget/kegahangan!' }
+        ];
+
+        let r1Index = 0;
+
+        function loadR1Prompt() {
+            const p = r1Prompts[r1Index];
+            document.getElementById('r1-prompt-num').textContent = r1Index + 1;
+            document.getElementById('r1-display-emoji').textContent = '🤐';
+            document.getElementById('r1-display-title').textContent = p.title;
+            document.getElementById('r1-display-hint').textContent = p.hint;
+            document.getElementById('r1-answer-box').classList.add('hidden');
+        }
+
+        function revealR1Answer() {
+            const p = r1Prompts[r1Index];
+            document.getElementById('r1-display-emoji').textContent = p.emoji;
+            document.getElementById('r1-answer-text').textContent = `${p.taste} (${p.ind})`;
+            document.getElementById('r1-sentence-text').textContent = `"${p.sentence}"`;
+            document.getElementById('r1-answer-box').classList.remove('hidden');
+            speakR1Answer();
+        }
+
+        function speakR1Answer() {
+            const p = r1Prompts[r1Index];
+            speakText(`${p.taste}. ${p.sentence}`);
+        }
+
+        function nextR1Prompt() {
+            r1Index = (r1Index + 1) % r1Prompts.length;
+            loadR1Prompt();
+        }
+
+        // SECTION 3: ROUND 2 RUN TO 4 CORNERS FACILITATOR LOGIC
+        const r2Foods = [
+            { name: 'LEMON', emoji: '🍋', taste: 'Sour', corner: 'SUDUT SOUR (ASAM)' },
+            { name: 'CHOCOLATE', emoji: '🍫', taste: 'Sweet', corner: 'SUDUT SWEET (MANIS)' },
+            { name: 'BLACK COFFEE', emoji: '☕', taste: 'Bitter', corner: 'SUDUT BITTER (PAHIT)' },
+            { name: 'POTATO CHIPS', emoji: '🥔', taste: 'Salty', corner: 'SUDUT SALTY (ASIN)' },
+            { name: 'CANDY', emoji: '🍬', taste: 'Sweet', corner: 'SUDUT SWEET (MANIS)' },
+            { name: 'ORANGE', emoji: '🍊', taste: 'Sour', corner: 'SUDUT SOUR (ASAM)' }
+        ];
+
+        let r2Index = 0;
+
+        function loadR2Food() {
+            const f = r2Foods[r2Index];
+            document.getElementById('r2-food-emoji').textContent = f.emoji;
+            document.getElementById('r2-food-title').textContent = f.name;
+            document.getElementById('r2-reveal-banner').classList.add('hidden');
+            document.getElementById('r2-countdown').classList.add('hidden');
+        }
+
+        function triggerR2Run() {
+            const cd = document.getElementById('r2-countdown');
+            cd.classList.remove('hidden');
+            let count = 3;
+            cd.textContent = count;
+            speakText("Ready... 3, 2, 1, Run!");
+
+            const timer = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    cd.textContent = count;
+                } else {
+                    cd.textContent = "STOP!";
+                    clearInterval(timer);
+                }
+            }, 1000);
+        }
+
+        function revealR2Corner() {
+            const f = r2Foods[r2Index];
+            const banner = document.getElementById('r2-reveal-banner');
+            document.getElementById('r2-correct-corner').textContent = f.corner;
+            banner.classList.remove('hidden');
+            playSoundEffect('correct');
+            speakText(`${f.name} is ${f.taste}! Go to ${f.taste} corner!`);
+        }
+
+        function nextR2Food() {
+            r2Index = (r2Index + 1) % r2Foods.length;
+            loadR2Food();
+        }
+
+        // SECTION 4: ROUND 3 MAKE A SENTENCE FACILITATOR LOGIC
+        const r3Prompts = [
+            { emoji: '☕', food: 'BLACK COFFEE', sentence: 'Coffee is bitter.' },
+            { emoji: '🍋', food: 'LEMON', sentence: 'Lemon is sour.' },
+            { emoji: '🍫', food: 'CHOCOLATE', sentence: 'Chocolate is sweet.' },
+            { emoji: '🥔', food: 'POTATO CHIPS', sentence: 'Chips are salty.' },
+            { emoji: '🌶️', food: 'CHILI / SAMBAL', sentence: 'Chili is spicy.' }
+        ];
+
+        let r3Index = 0;
+
+        function loadR3Prompt() {
+            const p = r3Prompts[r3Index];
+            document.getElementById('r3-prompt-num').textContent = r3Index + 1;
+            document.getElementById('r3-display-emoji').textContent = p.emoji;
+            document.getElementById('r3-display-food').textContent = p.food;
+            document.getElementById('r3-sentence-reveal').classList.add('hidden');
+        }
+
+        function revealR3Sentence() {
+            const p = r3Prompts[r3Index];
+            document.getElementById('r3-sentence-reveal').classList.remove('hidden');
+            speakR3Sentence();
+        }
+
+        function speakR3Sentence() {
+            const p = r3Prompts[r3Index];
+            speakText(p.sentence);
+        }
+
+        function nextR3Prompt() {
+            r3Index = (r3Index + 1) % r3Prompts.length;
+            loadR3Prompt();
+        }
+
+        // SECTION 5: SUMMATIVE QUIZ LOGIC
+        const quizQuestions = [
+            { q: "How does Candy taste?", opts: ["It tastes sweet.", "It tastes bitter.", "It tastes salty."], ans: 0 },
+            { q: "Coffee without sugar is ...", opts: ["Sour", "Bitter", "Sweet"], ans: 1 },
+            { q: "Lemon is ...", opts: ["Sour", "Spicy", "Salty"], ans: 0 },
+            { q: "Pilih kalimat yang benar:", opts: ["I like spicy food", "I like sweet coffee", "Lemon is salty"], ans: 0 },
+            { q: "Chips taste ...", opts: ["Bitter", "Salty", "Sour"], ans: 1 }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+
+        function loadQuizQuestion() {
+            if (quizIndex >= quizQuestions.length) {
+                // Show final result
+                document.getElementById('quiz-question-card').classList.add('hidden');
+                document.getElementById('quiz-result-card').classList.remove('hidden');
+                document.getElementById('final-quiz-score').textContent = quizScore;
+                return;
+            }
+
+            const q = quizQuestions[quizIndex];
+            document.getElementById('quiz-q-number').textContent = `Soal ${quizIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-progress').style.width = `${((quizIndex + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('quiz-q-text').textContent = q.q;
+
+            const optsBox = document.getElementById('quiz-options-container');
+            optsBox.innerHTML = '';
+
+            q.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 p-4 rounded-xl font-bold text-slate-800 transition flex justify-between items-center";
+                btn.innerHTML = `<span>${opt}</span> <i class="fas fa-chevron-right text-slate-400"></i>`;
+                btn.onclick = () => selectQuizOption(idx);
+                optsBox.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(idx) {
+            const q = quizQuestions[quizIndex];
+            if (idx === q.ans) {
+                quizScore += 20;
+                document.getElementById('quiz-live-score').textContent = quizScore;
+                playSoundEffect('correct');
+            } else {
+                playSoundEffect('fanfare');
+            }
+
+            quizIndex++;
+            loadQuizQuestion();
+        }
+
+        function restartQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-live-score').textContent = "0";
+            document.getElementById('quiz-result-card').classList.add('hidden');
+            document.getElementById('quiz-question-card').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        // REFLECTION LOGIC
+        function selectEmojiReflection(btn, label) {
+            document.querySelectorAll('.reflection-btn').forEach(b => b.classList.remove('ring-4', 'ring-indigo-400'));
+            btn.classList.add('ring-4', 'ring-indigo-400');
+            const toast = document.getElementById('reflection-toast');
+            toast.classList.remove('hidden');
+            toast.textContent = `Refleksi dicatat: Siswa merasa "${label}".`;
+        }
+
+        function printAssessmentSheet() {
+            window.print();
+        }
+
+        // DIGITAL CLASSROOM TIMER LOGIC
+        let timerSeconds = 15 * 60;
+        let timerInterval = null;
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const s = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${m}:${s}`;
+        }
+
+        function setTimerPreset(mins, label) {
+            pauseTimer();
+            timerSeconds = mins * 60;
+            document.getElementById('timer-label').textContent = label;
+            updateTimerDisplay();
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            timerInterval = setInterval(() => {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                    playSoundEffect('fanfare');
+                    alert("Waktu Tahap Pembelajaran Telah Selesai!");
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = 15 * 60;
+            document.getElementById('timer-label').textContent = 'Tahap Memahami (15m)';
+            updateTimerDisplay();
+        }
+
+        // INITIALIZATION ON LOAD
+        window.onload = function() {
+            loadR1Prompt();
+            loadR2Food();
+            loadR3Prompt();
+            loadQuizQuestion();
+            updateTimerDisplay();
+        };
+    </script>
+</body>
+</html>
